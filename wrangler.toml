@@ -1,0 +1,13 @@
+name = "family-to-do-list-bot"
+main = "src/index.js"
+compatibility_date = "2026-05-01"
+
+# Stateless — no KV, no D1, no bindings. The pinned Telegram message is the only memory.
+# Secrets (set with `wrangler secret put`, never committed):
+#   BOT_TOKEN          - the Telegram bot token
+#   WEBHOOK_SECRET     - random string; Telegram echoes it back so we know POSTs are genuine
+
+# Workers Logs: keep console.log output searchable in the dashboard for a few days
+# (free tier). Without this, logs are live-only via `wrangler tail`.
+[observability]
+enabled = true
